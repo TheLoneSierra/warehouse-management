@@ -205,7 +205,7 @@ export default function Warehouse() {
     }
 
     return (
-        <div className="space-y-7">
+        <div className="page-shell warehouse-page space-y-7">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900">
@@ -237,8 +237,8 @@ export default function Warehouse() {
                 </div>
             )}
 
-            <div className="grid gap-4 sm:grid-cols-3">
-                <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <div className="warehouse-stats-grid grid gap-4 sm:grid-cols-3">
+                <div className="warehouse-stat-card rounded-xl border border-slate-200 bg-white p-5">
                     <p className="text-sm text-slate-500">Total storage locations</p>
                     <p className="mt-2 text-2xl font-bold text-slate-900">
                         {storageLocations.length}
@@ -261,7 +261,7 @@ export default function Warehouse() {
             </div>
 
             {canManageStock && (
-                <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                <section className="warehouse-panel rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                     <div className="mb-5 flex items-center gap-3">
                         <div className="rounded-lg bg-blue-50 p-3 text-blue-600">
                             <PackagePlus size={22} />
@@ -382,7 +382,7 @@ export default function Warehouse() {
                 </section>
             )}
 
-            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+            <section className="warehouse-map-panel rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 className="text-lg font-bold text-slate-900">
@@ -433,7 +433,7 @@ export default function Warehouse() {
                                 <button
                                     key={location.id}
                                     onClick={() => setSelectedLocation(location)}
-                                    className={`flex aspect-square min-w-0 flex-col items-center justify-center rounded-xl border-2 transition hover:-translate-y-0.5 hover:shadow-md ${getLocationClasses(location)}`}
+                                    className={`warehouse-cell flex aspect-square min-w-0 flex-col items-center justify-center rounded-xl border-2 transition hover:-translate-y-0.5 hover:shadow-md ${getLocationClasses(location)}`}
                                     aria-label={`${location.code}, ${
                                         location.is_transfer_point
                                             ? "Transfer point"
