@@ -105,7 +105,7 @@ export default function Dashboard() {
     }
 
     return (
-        <div className="space-y-7">
+        <div className="page-shell dashboard-page space-y-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900">
@@ -138,7 +138,7 @@ export default function Dashboard() {
                     return (
                         <div
                             key={card.title}
-                            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                            className="dashboard-stat-card rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
                         >
                             <div className="flex items-center justify-between">
                                 <p className="text-sm font-medium text-slate-500">
@@ -157,7 +157,7 @@ export default function Dashboard() {
                 })}
             </div>
 
-            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <section className="dashboard-chart-panel rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                 <div className="mb-6">
                     <h2 className="text-lg font-bold text-slate-900">
                         Seven-Day Occupancy History
@@ -173,7 +173,7 @@ export default function Dashboard() {
                             data={chartData}
                             margin={{ top: 10, right: 10, left: -15, bottom: 5 }}
                         >
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#302541" />
                             <XAxis
                                 dataKey="date"
                                 tick={{ fill: "#64748b", fontSize: 12 }}
@@ -188,14 +188,14 @@ export default function Dashboard() {
                                 dataKey="occupied_count"
                                 name="Occupied"
                                 stackId="locations"
-                                fill="#ef4444"
+                                fill="#fb7185"
                                 radius={[0, 0, 0, 0]}
                             />
                             <Bar
                                 dataKey="free_count"
                                 name="Available"
                                 stackId="locations"
-                                fill="#10b981"
+                                fill="#a78bfa"
                                 radius={[5, 5, 0, 0]}
                             />
                         </BarChart>

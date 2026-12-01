@@ -20,11 +20,11 @@ export default function LocationDetailsModal({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
+            className="location-modal fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
             onClick={onClose}
         >
             <div
-                className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl"
+                className="location-modal-card w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl"
                 onClick={(event) => event.stopPropagation()}
             >
                 <div className="flex items-start justify-between">
@@ -65,7 +65,7 @@ export default function LocationDetailsModal({
                 </div>
 
                 {pallet ? (
-                    <div className="mt-6 space-y-4 rounded-xl bg-slate-50 p-5">
+                    <div className="mt-6 space-y-4 rounded-xl border border-violet-300/10 bg-slate-50 p-5">
                         <h3 className="font-semibold text-slate-800">
                             Pallet Details
                         </h3>
@@ -85,7 +85,7 @@ export default function LocationDetailsModal({
                         ))}
                     </div>
                 ) : (
-                    <div className="mt-6 rounded-xl bg-slate-50 p-5 text-sm text-slate-500">
+                    <div className="mt-6 rounded-xl border border-violet-300/10 bg-slate-50 p-5 text-sm text-slate-500">
                         {location.is_transfer_point
                             ? "This is the warehouse transfer point."
                             : "No pallet is currently stored at this location."}
