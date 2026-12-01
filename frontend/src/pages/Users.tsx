@@ -256,7 +256,7 @@ export default function Users() {
     }
 
     return (
-        <div className="space-y-7">
+        <div className="page-shell users-page space-y-7">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900">
@@ -302,8 +302,8 @@ export default function Users() {
                 </div>
             )}
 
-            <div className="grid gap-4 sm:grid-cols-3">
-                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="users-stats-grid grid gap-4 sm:grid-cols-3">
+                <div className="users-stat-card rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                     <div className="flex items-center justify-between">
                         <p className="text-sm text-slate-500">Total Users</p>
                         <UsersIcon className="text-blue-600" size={22} />
@@ -334,7 +334,7 @@ export default function Users() {
                 </div>
             </div>
 
-            <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <section className="users-table-panel overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                 <div className="border-b border-slate-200 p-5">
                     <h2 className="font-bold text-slate-900">
                         All Users
