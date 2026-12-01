@@ -76,7 +76,7 @@ export default function Shuttle() {
     }
 
     return (
-        <div className="space-y-7">
+        <div className="page-shell shuttle-page space-y-7">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900">
@@ -102,8 +102,8 @@ export default function Shuttle() {
                 </div>
             )}
 
-            <div className="grid gap-5 lg:grid-cols-2">
-                <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="shuttle-overview-grid grid gap-5 lg:grid-cols-2">
+                <section className="shuttle-panel rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                     <div className="flex items-center justify-between">
                         <div className="rounded-xl bg-blue-50 p-3 text-blue-600">
                             <Truck size={28} />
