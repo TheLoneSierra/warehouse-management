@@ -2,7 +2,6 @@
 import os
 from pathlib import Path
 
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -76,7 +75,8 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 
 # Database configuration
-# Supports a custom SQLite path supplied by the evaluator.
+# PostgreSQL is used when DATABASE_URL is provided.
+# SQLite remains the default for local development and evaluation.
 
 SQLITE_PATH = os.environ.get(
     "SQLITE_PATH",
@@ -86,12 +86,25 @@ SQLITE_PATH = os.environ.get(
 DATABASE_PATH = Path(SQLITE_PATH).expanduser().resolve()
 DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": DATABASE_PATH,
+DATABASE_URL = os.environ.get("DATABASE_URL")
+
+if DATABASE_URL:
+    import dj_database_url
+
+    DATABASES = {
+        "default": dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=True,
+        )
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": DATABASE_PATH,
+        }
+    }
 
 
 # Password validation
