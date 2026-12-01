@@ -10,6 +10,11 @@ A full-stack warehouse management application built with **React, TypeScript, Dj
 
 > The backend is hosted on Render and the production database is PostgreSQL on Neon. The frontend is hosted on Vercel. A free Render service may sleep when idle, so its first request after inactivity can take longer.
 
+## Additional Documentation
+
+- [Design Document](DESIGN.md) — system architecture, domain model, roles, deployment design and scope boundaries.
+- [AI Usage Disclosure](AI_USAGE.md) — disclosure of AI-assisted development activities and verification.
+
 ## Features
 
 - Interactive 5×5 warehouse grid (25 locations).
