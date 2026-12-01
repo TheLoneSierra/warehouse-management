@@ -202,3 +202,93 @@ class WarehouseAPITests(APITestCase):
             response.data["pallet"]["pallet_number"],
             "DETAIL-PALLET-001"
         )
+
+    # --------------------------------------------------
+    # Additional stock operation and authorization tests
+    # --------------------------------------------------
+
+    def test_auditor_cannot_unload_pallet(self):
+        location = WarehouseLocation.objects.get(code="A2")
+
+        Pallet.objects.create(
+            pallet_number="UNLOAD-001",
+            barcode="UNLOAD-BARCODE-001",
+            product_name="Laptop",
+            quantity=5,
+            location=location,
+        )
+
+        self.authenticate(self.auditor)
+
+        response = self.client.post(
+            "/api/warehouse/pallets/unload/A2/"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertTrue(
+            Pallet.objects.filter(pallet_number="UNLOAD-001").exists()
+        )
+
+    def test_technician_can_unload_pallet(self):
+        location = WarehouseLocation.objects.get(code="A2")
+
+        Pallet.objects.create(
+            pallet_number="UNLOAD-002",
+            barcode="UNLOAD-BARCODE-002",
+            product_name="Laptop",
+            quantity=5,
+            location=location,
+        )
+
+        self.authenticate(self.technician)
+
+        response = self.client.post(
+            "/api/warehouse/pallets/unload/A2/"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertFalse(
+            Pallet.objects.filter(pallet_number="UNLOAD-002").exists()
+        )
+
+    def test_admin_can_load_pallet(self):
+        self.authenticate(self.admin)
+
+        response = self.client.post(
+            "/api/warehouse/pallets/load/",
+            {
+                "pallet_number": "ADMIN-PALLET-001",
+                "barcode": "ADMIN-BARCODE-001",
+                "product_name": "Monitor",
+                "quantity": 5,
+                "destination_code": "A2",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertTrue(
+            Pallet.objects.filter(pallet_number="ADMIN-PALLET-001").exists()
+        )
+
+    def test_admin_can_unload_pallet(self):
+        location = WarehouseLocation.objects.get(code="A2")
+
+        Pallet.objects.create(
+            pallet_number="ADMIN-PALLET-002",
+            barcode="ADMIN-BARCODE-002",
+            product_name="Monitor",
+            quantity=5,
+            location=location,
+        )
+
+        self.authenticate(self.admin)
+
+        response = self.client.post(
+            "/api/warehouse/pallets/unload/A2/"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertFalse(
+            Pallet.objects.filter(pallet_number="ADMIN-PALLET-002").exists()
+        )
