@@ -40,12 +40,12 @@ body {
 
 /* Violet actions and focus states. */
 .bg-blue-600 { background: linear-gradient(135deg, #a45cff, #7135d1) !important; }
-.hover\\:bg-blue-700:hover { background: linear-gradient(135deg, #b77aff, #8246e8) !important; }
+.hover\:bg-blue-700:hover { background: linear-gradient(135deg, #b77aff, #8246e8) !important; }
 .text-blue-600, .text-blue-500 { color: #b77aff !important; }
 .bg-blue-50, .bg-blue-100 { background: rgba(155,92,255,.13) !important; }
 .border-blue-200, .border-blue-300 { border-color: rgba(171,120,255,.42) !important; }
-.focus\\:border-blue-500:focus { border-color: #a56aff !important; }
-.focus\\:ring-blue-100:focus, .focus\\:ring-2:focus { --tw-ring-color: rgba(155,92,255,.2) !important; }
+.focus\:border-blue-500:focus { border-color: #a56aff !important; }
+.focus\:ring-blue-100:focus, .focus\:ring-2:focus { --tw-ring-color: rgba(155,92,255,.2) !important; }
 
 /* Inputs stay legible and feel native to the dark interface. */
 input, select, textarea {
