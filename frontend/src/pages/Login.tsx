@@ -38,11 +38,11 @@ export default function Login() {
     };
 
     return (
-        <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10">
-            <div className="grid w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl md:grid-cols-2">
+        <main className="login-screen flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10">
+            <div className="login-card grid w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl md:grid-cols-2">
 
                 {/* Left branding panel */}
-                <section className="hidden flex-col justify-between bg-slate-900 p-12 text-white md:flex">
+                <section className="login-brand-panel hidden flex-col justify-between bg-slate-900 p-12 text-white md:flex">
                     <div>
                         <div className="text-2xl font-bold tracking-tight">
                             WAREHOUSE<span className="text-blue-400">OS</span>
@@ -70,7 +70,7 @@ export default function Login() {
                 </section>
 
                 {/* Login form */}
-                <section className="flex items-center justify-center px-7 py-12 sm:px-12">
+                <section className="login-form-panel flex items-center justify-center px-7 py-12 sm:px-12">
                     <form onSubmit={handleSubmit} className="w-full max-w-sm">
                         <div className="mb-10 md:hidden">
                             <div className="text-2xl font-bold text-slate-900">
